@@ -4,6 +4,7 @@
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/donghquinn/goalimtalk.svg)](https://pkg.go.dev/github.com/donghquinn/goalimtalk)
 [![CI](https://github.com/donghquinn/goalimtalk/actions/workflows/ci.yml/badge.svg)](https://github.com/donghquinn/goalimtalk/actions/workflows/ci.yml)
+[![codecov](https://codecov.io/gh/donghquinn/goalimtalk/graph/badge.svg)](https://codecov.io/gh/donghquinn/goalimtalk)
 
 원하는 발송 대행사를 골라 카카오 알림톡을 보내는 Go 라이브러리입니다.
 

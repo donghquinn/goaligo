@@ -1,3 +1,3 @@
-module github.com/donghquinn/goalimtalk
+module github.com/donghquinn/goaligo
 
 go 1.22

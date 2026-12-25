@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"sync"
 
-	"github.com/donghquinn/goalimtalk"
+	goalimtalk "github.com/donghquinn/goaligo"
 )
 
 // Recorder is a [goalimtalk.Sender] that validates and stores messages

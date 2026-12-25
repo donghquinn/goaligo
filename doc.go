@@ -8,8 +8,8 @@
 // by importing its subpackage and constructing its client:
 //
 //	import (
-//		"github.com/donghquinn/goalimtalk"
-//		"github.com/donghquinn/goalimtalk/aligo"
+//		goalimtalk "github.com/donghquinn/goaligo"
+//		"github.com/donghquinn/goaligo/aligo"
 //	)
 //
 //	client, err := aligo.New(aligo.Config{

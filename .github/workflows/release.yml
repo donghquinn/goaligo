@@ -1,0 +1,121 @@
+name: Release
+
+# Pushing a semver tag publishes a release:
+#
+#   git tag v1.0.0
+#   git push origin v1.0.0
+#
+# A tag with a suffix, such as v1.1.0-rc.1, becomes a GitHub pre-release.
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    name: CI
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    name: Publish
+    needs: ci
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # create the GitHub Release
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+
+      - name: Check the tag
+        run: |
+          if ! printf '%s' "$TAG" | grep -Eq '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$'; then
+            echo "::error::Tag $TAG is not a semantic version like v1.2.3 or v1.2.3-rc.1"
+            exit 1
+          fi
+
+          # Go requires a /vN suffix on the module path from v2 on.
+          module=$(go list -m)
+          major=$(printf '%s' "$TAG" | sed -E 's/^v([0-9]+).*/\1/')
+          if [ "$major" -ge 2 ] && [ "${module##*/}" != "v$major" ]; then
+            echo "::error::Tag $TAG needs the module path to end in /v$major, but go.mod says $module"
+            exit 1
+          fi
+
+          # The tagged commit must be on the default branch.
+          git fetch --no-tags origin "$GITHUB_EVENT_REPOSITORY_DEFAULT_BRANCH"
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" FETCH_HEAD; then
+            echo "::error::Tag $TAG points at a commit that is not on $GITHUB_EVENT_REPOSITORY_DEFAULT_BRANCH"
+            exit 1
+          fi
+
+          echo "MODULE=$module" >> "$GITHUB_ENV"
+        env:
+          GITHUB_EVENT_REPOSITORY_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+
+      - name: Write release notes
+        run: |
+          # Use the CHANGELOG.md section for this version ("## [1.2.3]" or
+          # "## 1.2.3"), if there is one.
+          version=${TAG#v}
+          awk -v v="$version" '
+            /^## / {
+              if (found) exit
+              h = $0
+              sub(/^## \[?/, "", h)
+              sub(/[] ].*$/, "", h)
+              if (h == v) { found = 1; next }
+            }
+            found && !/^\[[^]]+\]: / { print }
+          ' CHANGELOG.md > notes.md
+
+          if [ -s notes.md ]; then
+            echo "Using the CHANGELOG.md section for $version"
+          else
+            echo "No CHANGELOG.md section for $version; GitHub will generate notes from merged pull requests"
+          fi
+
+      - name: Create GitHub Release
+        run: |
+          args=(--title "$TAG" --verify-tag)
+          if [ -s notes.md ]; then
+            args+=(--notes-file notes.md)
+          else
+            args+=(--generate-notes)
+          fi
+          case "$TAG" in
+            *-*) args+=(--prerelease) ;;
+            *) args+=(--latest) ;;
+          esac
+          gh release create "$TAG" "${args[@]}"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Publish to the Go module proxy
+        # Fetching the version through proxy.golang.org caches it there and
+        # makes pkg.go.dev index it, without waiting for the first user.
+        # Run outside the checkout: Go refuses a version query for the main module.
+        working-directory: ${{ runner.temp }}
+        run: |
+          for i in 1 2 3 4 5; do
+            if GOPROXY=https://proxy.golang.org go list -m "$MODULE@$TAG"; then
+              echo "Docs: https://pkg.go.dev/$MODULE@$TAG"
+              exit 0
+            fi
+            echo "Proxy has not seen $TAG yet, retrying in 30s ($i/5)"
+            sleep 30
+          done
+          echo "::warning::proxy.golang.org did not return $MODULE@$TAG; run 'GOPROXY=proxy.golang.org go list -m $MODULE@$TAG' later"

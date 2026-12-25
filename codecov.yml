@@ -1,0 +1,19 @@
+# Codecov settings: https://docs.codecov.com/docs/codecov-yaml
+coverage:
+  precision: 1
+  round: down
+  status:
+    # Whole-project coverage must stay at 80% or more, and may drop by at
+    # most 2 points in one change.
+    project:
+      default:
+        target: 80%
+        threshold: 2%
+    # Lines a pull request adds or changes must be at least 80% covered.
+    patch:
+      default:
+        target: 80%
+
+comment:
+  layout: "diff, flags, files"
+  require_changes: true # comment only when coverage changes

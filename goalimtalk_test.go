@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/donghquinn/goalimtalk"
+	goalimtalk "github.com/donghquinn/goaligo"
 )
 
 func validMessage() *goalimtalk.Message {

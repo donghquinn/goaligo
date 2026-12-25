@@ -8,8 +8,8 @@ import (
 	"os"
 	"time"
 
-	"github.com/donghquinn/goalimtalk"
-	"github.com/donghquinn/goalimtalk/aligo"
+	goalimtalk "github.com/donghquinn/goaligo"
+	"github.com/donghquinn/goaligo/aligo"
 )
 
 func ExampleNew() {
@@ -62,9 +62,11 @@ func ExampleClient_Send() {
 	var apiErr *aligo.APIError
 	switch {
 	case errors.As(err, &apiErr):
-		log.Fatalf("aligo rejected the request: code %d: %s", apiErr.Code, apiErr.Message)
+		fmt.Printf("aligo rejected the request: code %d: %s\n", apiErr.Code, apiErr.Message)
+		return
 	case err != nil:
-		log.Fatal(err)
+		fmt.Println("send:", err)
+		return
 	}
 	fmt.Println("message id:", res.MessageID)
 }

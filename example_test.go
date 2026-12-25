@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/donghquinn/goalimtalk"
+	goalimtalk "github.com/donghquinn/goaligo"
 )
 
 // OrderNotifier is application code that depends only on the interface, so

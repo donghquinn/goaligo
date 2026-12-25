@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/donghquinn/goalimtalk"
-	"github.com/donghquinn/goalimtalk/goalimtalktest"
+	goalimtalk "github.com/donghquinn/goaligo"
+	"github.com/donghquinn/goaligo/goalimtalktest"
 )
 
 func message(content string) *goalimtalk.Message {

@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/donghquinn/goalimtalk"
+	goalimtalk "github.com/donghquinn/goaligo"
 )
 
 const _sendOK = `{"code":0,"message":"성공적으로 전송요청 하였습니다.","info":{"type":"AT","mid":421403920,"current":"6.4","unit":6.5,"total":13,"scnt":2,"fcnt":0}}`

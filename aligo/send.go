@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/donghquinn/goalimtalk"
+	goalimtalk "github.com/donghquinn/goaligo"
 )
 
 // MaxRecipients is the most recipients Aligo accepts in one send request.

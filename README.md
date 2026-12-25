@@ -4,7 +4,7 @@
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/donghquinn/goaligo.svg)](https://pkg.go.dev/github.com/donghquinn/goaligo)
 [![CI](https://github.com/donghquinn/goaligo/actions/workflows/ci.yml/badge.svg)](https://github.com/donghquinn/goaligo/actions/workflows/ci.yml)
-[![codecov](https://codecov.io/gh/donghquinn/goalimtalk/graph/badge.svg)](https://codecov.io/gh/donghquinn/goalimtalk)
+[![codecov](https://codecov.io/gh/donghquinn/goaligo/graph/badge.svg)](https://codecov.io/gh/donghquinn/goaligo)
 
 A Go library for sending Kakao AlimTalk (카카오 알림톡) messages through the provider you choose.
 
@@ -34,7 +34,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/donghquinn/goaligo"
+	goalimtalk "github.com/donghquinn/goaligo"
 	"github.com/donghquinn/goaligo/aligo"
 )
 

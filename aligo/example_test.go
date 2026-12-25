@@ -8,8 +8,8 @@ import (
 	"os"
 	"time"
 
-	"github.com/donghquinn/goalimtalk"
-	"github.com/donghquinn/goalimtalk/aligo"
+	goalimtalk "github.com/donghquinn/goaligo"
+	"github.com/donghquinn/goaligo/aligo"
 )
 
 func ExampleNew() {

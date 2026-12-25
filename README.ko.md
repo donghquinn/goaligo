@@ -4,7 +4,7 @@
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/donghquinn/goaligo.svg)](https://pkg.go.dev/github.com/donghquinn/goaligo)
 [![CI](https://github.com/donghquinn/goaligo/actions/workflows/ci.yml/badge.svg)](https://github.com/donghquinn/goaligo/actions/workflows/ci.yml)
-[![codecov](https://codecov.io/gh/donghquinn/goalimtalk/graph/badge.svg)](https://codecov.io/gh/donghquinn/goalimtalk)
+[![codecov](https://codecov.io/gh/donghquinn/goaligo/graph/badge.svg)](https://codecov.io/gh/donghquinn/goaligo)
 
 원하는 발송 대행사를 골라 카카오 알림톡을 보내는 Go 라이브러리입니다.
 
@@ -34,7 +34,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/donghquinn/goaligo"
+	goalimtalk "github.com/donghquinn/goaligo"
 	"github.com/donghquinn/goaligo/aligo"
 )
 

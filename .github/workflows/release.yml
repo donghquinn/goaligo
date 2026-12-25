@@ -90,6 +90,14 @@ jobs:
 
       - name: Create GitHub Release
         run: |
+          # Publishing a release in the GitHub UI creates its tag, and that
+          # tag push runs this workflow. Keep the release that is already
+          # there, with its notes, and go on to the proxy step.
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "::notice::Release $TAG already exists; leaving it unchanged"
+            exit 0
+          fi
+
           args=(--title "$TAG" --verify-tag)
           if [ -s notes.md ]; then
             args+=(--notes-file notes.md)

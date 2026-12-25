@@ -2,8 +2,8 @@
 
 **English** | [한국어](./README.ko.md)
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/donghquinn/goalimtalk.svg)](https://pkg.go.dev/github.com/donghquinn/goalimtalk)
-[![CI](https://github.com/donghquinn/goalimtalk/actions/workflows/ci.yml/badge.svg)](https://github.com/donghquinn/goalimtalk/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/donghquinn/goaligo.svg)](https://pkg.go.dev/github.com/donghquinn/goaligo)
+[![CI](https://github.com/donghquinn/goaligo/actions/workflows/ci.yml/badge.svg)](https://github.com/donghquinn/goaligo/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/donghquinn/goalimtalk/graph/badge.svg)](https://codecov.io/gh/donghquinn/goalimtalk)
 
 A Go library for sending Kakao AlimTalk (카카오 알림톡) messages through the provider you choose.
@@ -12,16 +12,16 @@ Your code depends on one small interface, `goalimtalk.Sender`. Each provider is 
 
 | Package | What it does |
 | --- | --- |
-| [`goalimtalk`](https://pkg.go.dev/github.com/donghquinn/goalimtalk) | Shared types (`Message`, `Recipient`, `Button`, `Result`), validation, and the `Sender` interface |
-| [`goalimtalk/aligo`](https://pkg.go.dev/github.com/donghquinn/goalimtalk/aligo) | [Aligo](https://smartsms.aligo.in) provider: send, cancel reservation, list templates, check balance |
-| [`goalimtalk/goalimtalktest`](https://pkg.go.dev/github.com/donghquinn/goalimtalk/goalimtalktest) | In-memory `Recorder` for testing code that sends messages |
+| [`goalimtalk`](https://pkg.go.dev/github.com/donghquinn/goaligo) | Shared types (`Message`, `Recipient`, `Button`, `Result`), validation, and the `Sender` interface |
+| [`goalimtalk/aligo`](https://pkg.go.dev/github.com/donghquinn/goaligo/aligo) | [Aligo](https://smartsms.aligo.in) provider: send, cancel reservation, list templates, check balance |
+| [`goalimtalk/goalimtalktest`](https://pkg.go.dev/github.com/donghquinn/goaligo/goalimtalktest) | In-memory `Recorder` for testing code that sends messages |
 
 The library uses only the standard library and needs Go 1.22 or later.
 
 ## Install
 
 ```sh
-go get github.com/donghquinn/goalimtalk
+go get github.com/donghquinn/goaligo
 ```
 
 ## Usage
@@ -34,8 +34,8 @@ import (
 	"log"
 	"os"
 
-	"github.com/donghquinn/goalimtalk"
-	"github.com/donghquinn/goalimtalk/aligo"
+	"github.com/donghquinn/goaligo"
+	"github.com/donghquinn/goaligo/aligo"
 )
 
 func main() {

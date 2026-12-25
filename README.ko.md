@@ -2,8 +2,8 @@
 
 [English](./README.md) | **한국어**
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/donghquinn/goalimtalk.svg)](https://pkg.go.dev/github.com/donghquinn/goalimtalk)
-[![CI](https://github.com/donghquinn/goalimtalk/actions/workflows/ci.yml/badge.svg)](https://github.com/donghquinn/goalimtalk/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/donghquinn/goaligo.svg)](https://pkg.go.dev/github.com/donghquinn/goaligo)
+[![CI](https://github.com/donghquinn/goaligo/actions/workflows/ci.yml/badge.svg)](https://github.com/donghquinn/goaligo/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/donghquinn/goalimtalk/graph/badge.svg)](https://codecov.io/gh/donghquinn/goalimtalk)
 
 원하는 발송 대행사를 골라 카카오 알림톡을 보내는 Go 라이브러리입니다.
@@ -12,16 +12,16 @@
 
 | 패키지 | 역할 |
 | --- | --- |
-| [`goalimtalk`](https://pkg.go.dev/github.com/donghquinn/goalimtalk) | 공통 타입(`Message`, `Recipient`, `Button`, `Result`), 검증, `Sender` 인터페이스 |
-| [`goalimtalk/aligo`](https://pkg.go.dev/github.com/donghquinn/goalimtalk/aligo) | [알리고](https://smartsms.aligo.in) 대행사: 발송, 예약 취소, 템플릿 조회, 잔여 건수 조회 |
-| [`goalimtalk/goalimtalktest`](https://pkg.go.dev/github.com/donghquinn/goalimtalk/goalimtalktest) | 메시지를 보내는 코드를 테스트할 때 쓰는 메모리 기반 `Recorder` |
+| [`goalimtalk`](https://pkg.go.dev/github.com/donghquinn/goaligo) | 공통 타입(`Message`, `Recipient`, `Button`, `Result`), 검증, `Sender` 인터페이스 |
+| [`goalimtalk/aligo`](https://pkg.go.dev/github.com/donghquinn/goaligo/aligo) | [알리고](https://smartsms.aligo.in) 대행사: 발송, 예약 취소, 템플릿 조회, 잔여 건수 조회 |
+| [`goalimtalk/goalimtalktest`](https://pkg.go.dev/github.com/donghquinn/goaligo/goalimtalktest) | 메시지를 보내는 코드를 테스트할 때 쓰는 메모리 기반 `Recorder` |
 
 표준 라이브러리만 사용하며, Go 1.22 이상이 필요합니다.
 
 ## 설치
 
 ```sh
-go get github.com/donghquinn/goalimtalk
+go get github.com/donghquinn/goaligo
 ```
 
 ## 사용법
@@ -34,8 +34,8 @@ import (
 	"log"
 	"os"
 
-	"github.com/donghquinn/goalimtalk"
-	"github.com/donghquinn/goalimtalk/aligo"
+	"github.com/donghquinn/goaligo"
+	"github.com/donghquinn/goaligo/aligo"
 )
 
 func main() {

@@ -110,6 +110,17 @@ msgs := rec.Messages()
 
 다른 대행사(솔라피, NHN Cloud, 네이버 클라우드 SENS 등)를 지원하는 기여를 환영합니다.
 
+## 릴리스
+
+기본 브랜치에서 semver 태그를 푸시하면 릴리스됩니다.
+
+```sh
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+[릴리스 워크플로](.github/workflows/release.yml)는 먼저 전체 CI를 실행합니다. 그다음 GitHub Release를 만들고 proxy.golang.org에 해당 버전을 요청하므로, 몇 분 안에 pkg.go.dev에 문서가 올라옵니다. 릴리스 노트는 `CHANGELOG.md`에서 버전이 일치하는 `## [1.0.0]` 섹션을 사용합니다. 그런 섹션이 없으면 GitHub가 병합된 풀 리퀘스트로 노트를 생성합니다. `v1.1.0-rc.1`처럼 접미사가 붙은 태그는 프리릴리스로 게시됩니다. v2부터는 `go.mod`의 모듈 경로가 반드시 `/v2`, `/v3` 등으로 끝나야 하며, 그렇지 않으면 워크플로가 중단됩니다.
+
 ## 변경 이력
 
 변경 사항은 [CHANGELOG.md](./CHANGELOG.md)(영문)를 참고하세요.

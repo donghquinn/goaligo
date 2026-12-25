@@ -110,6 +110,17 @@ A provider is a subpackage with a client that implements `goalimtalk.Sender`:
 
 Contributions for other providers (Solapi, NHN Cloud, Naver Cloud SENS, and others) are welcome.
 
+## Releasing
+
+Releases are cut by pushing a semver tag from the default branch:
+
+```sh
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+The [release workflow](.github/workflows/release.yml) runs the full CI first. It then creates a GitHub Release and asks proxy.golang.org for the version, so the docs appear on pkg.go.dev within minutes. The release notes come from the matching `## [1.0.0]` section of `CHANGELOG.md`. If there is no such section, GitHub generates them from merged pull requests. A tag with a suffix, such as `v1.1.0-rc.1`, is published as a pre-release. From v2 on, the module path in `go.mod` must end in `/v2`, `/v3` and so on, or the workflow stops.
+
 ## Changelog
 
 See [CHANGELOG.md](./CHANGELOG.md).

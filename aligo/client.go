@@ -158,7 +158,8 @@ func (c *Client) call(ctx context.Context, endpoint string, form map[string]stri
 	if err != nil {
 		return fmt.Errorf("aligo: %s: %w", endpoint, err)
 	}
-	defer resp.Body.Close()
+	// The body is fully read below; a close error can't change the result.
+	defer func() { _ = resp.Body.Close() }()
 
 	raw, err := io.ReadAll(io.LimitReader(resp.Body, _maxResponseSize))
 	if err != nil {

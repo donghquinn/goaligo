@@ -1,5 +1,7 @@
 # goalimtalk
 
+**English** | [한국어](./README.ko.md)
+
 [![Go Reference](https://pkg.go.dev/badge/github.com/donghquinn/goalimtalk.svg)](https://pkg.go.dev/github.com/donghquinn/goalimtalk)
 [![CI](https://github.com/donghquinn/goalimtalk/actions/workflows/ci.yml/badge.svg)](https://github.com/donghquinn/goalimtalk/actions/workflows/ci.yml)
 
@@ -107,6 +109,10 @@ A provider is a subpackage with a client that implements `goalimtalk.Sender`:
 4. Add `var _ goalimtalk.Sender = (*Client)(nil)` and tests that run against an `httptest` server.
 
 Contributions for other providers (Solapi, NHN Cloud, Naver Cloud SENS, and others) are welcome.
+
+## Changelog
+
+See [CHANGELOG.md](./CHANGELOG.md).
 
 ## License
 
